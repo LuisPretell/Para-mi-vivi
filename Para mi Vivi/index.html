@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad, Mi Princesita ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --rojo: #d90429;
+            --rojo-oscuro: #8d0801;
+            --verde: #1b5e20;
+            --verde-claro: #2e7d32;
+            --dorado: #ffd700;
+            --blanco: #fffdf7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2b0308 0%, #5c0612 45%, #0d3b1e 100%);
+            background-attachment: fixed;
+            color: var(--blanco);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Fondo de corazones y brillos */
+        #particulas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particula {
+            position: absolute;
+            bottom: -40px;
+            animation: flotar linear infinite;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.7));
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Efecto cristal */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 215, 0, 0.35);
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(217, 4, 41, 0.25);
+        }
+
+        /* Pantallas */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 750px;
+            z-index: 1;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* LOGIN */
+        .login-card {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .icon-header {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: latido 1.8s infinite;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .login-card h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: var(--dorado);
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.92;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--blanco);
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .input-group input:focus {
+            border-color: var(--dorado);
+            box-shadow: 0 0 14px rgba(255, 215, 0, 0.55);
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .btn-navidad {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, var(--rojo), var(--verde-claro));
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(217, 4, 41, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-navidad:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 22px rgba(255, 215, 0, 0.65);
+        }
+
+        .error-text {
+            color: #ff99ac;
+            font-size: 0.88rem;
+            margin-top: 10px;
+            min-height: 20px;
+        }
+
+        .hint-bonito {
+            margin-top: 18px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.55rem;
+            color: var(--dorado);
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        /* CARTA NAVIDEÑA */
+        .letter-container {
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        /* Recorte circular sin fondo oscuro */
+        .profile-wrapper {
+            position: relative;
+            width: 185px;
+            height: 185px;
+            margin: 0 auto 20px;
+        }
+
+        .circle-crop {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--dorado);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.65), 0 0 15px rgba(217, 4, 41, 0.6);
+            background-color: transparent;
+        }
+
+        .circle-crop img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.38);
+            object-position: center 45%;
+        }
+
+        .sparkle-badge {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            background: var(--rojo);
+            border: 2px solid var(--dorado);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            box-shadow: 0 0 12px var(--dorado);
+        }
+
+        .christmas-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.3rem;
+            color: var(--dorado);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            margin-bottom: 18px;
+        }
+
+        .letter-body {
+            background: rgba(0, 0, 0, 0.28);
+            border-radius: 18px;
+            padding: 28px 26px;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            line-height: 1.85;
+            font-size: 1.02rem;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .letter-body p {
+            margin-bottom: 16px;
+            font-weight: 300;
+            letter-spacing: 0.2px;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--dorado);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.45);
+            margin-top: 20px;
+            margin-bottom: 0 !important;
+            line-height: 1.3;
+        }
+
+        /* GALERÍA DE FOTOS */
+        .gallery-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--dorado);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 10px 10px 26px 10px;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .polaroid:nth-child(2) {
+            transform: rotate(2deg);
+        }
+
+        .polaroid:hover {
+            transform: scale(1.06) rotate(0deg);
+            z-index: 2;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+        }
+
+        .polaroid span {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        /* Modal zoom para fotos */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+        }
+
+        .lightbox.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox img {
+            max-width: 92%;
+            max-height: 85vh;
+            border-radius: 14px;
+            border: 3px solid var(--dorado);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        /* REPRODUCTOR DE MORAT */
+        .music-player {
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.65), rgba(141, 8, 1, 0.65));
+            border: 1.5px solid var(--dorado);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .music-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .music-icon {
+            font-size: 2rem;
+            animation: latido 2s infinite;
+        }
+
+        .music-info h3 {
+            font-size: 1.15rem;
+            color: var(--dorado);
+        }
+
+        .music-info p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            overflow: hidden;
+            margin: 12px 0 6px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--dorado), #ff4d6d);
+            border-radius: 10px;
+            transition: width 0.2s linear;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            opacity: 0.85;
+            margin-bottom: 12px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .ctrl-btn {
+            border: 1.5px solid rgba(255, 215, 0, 0.6);
+            background: rgba(0, 0, 0, 0.35);
+            color: var(--blanco);
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.25s;
+        }
+
+        .ctrl-btn:hover {
+            background: var(--dorado);
+            color: #2b0308;
+            transform: scale(1.06);
+        }
+
+        .play-btn {
+            width: 58px;
+            height: 58px;
+            padding: 0;
+            font-size: 1.4rem;
+            background: var(--rojo);
+            border: 2px solid var(--dorado);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .footer-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-magic {
+            background: linear-gradient(90deg, #ff4d6d, var(--dorado));
+            border: none;
+            color: #2b0308;
+            font-weight: 600;
+            padding: 10px 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-magic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: var(--blanco);
+            padding: 10px 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        @media (max-width: 500px) {
+            .christmas-title { font-size: 2.5rem; }
+            .letter-container { padding: 28px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo animado con corazones rojos, verdes y brillos -->
+    <div id="particulas-bg"></div>
+
+    <!-- Modal para ver fotos en grande -->
+    <div id="lightbox" class="lightbox">
+        <img id="lightbox-img" src="" alt="Foto ampliada">
+    </div>
+
+    <!-- PANTALLA 1: LOGIN -->
+    <section id="login-screen" class="screen active">
+        <div class="login-card glass">
+            <div class="icon-header">🎄❤️</div>
+            <h1>solo para tiii&lt;3</h1>
+            <p class="subtitle">Espero te guste muchisimo</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="text" id="password" placeholder="Escribe tu nombre aquí..." required autocomplete="off">
+                </div>
+                <button type="submit" class="btn-navidad">Abrir mi regalo ✨</button>
+                <p id="error-msg" class="error-text"></p>
+            </form>
+            <p class="hint-bonito">solo con tu nombre se puede ingresar a esta carta</p>
+        </div>
+    </section>
+
+    <!-- PANTALLA 2: CARTA NAVIDEÑA -->
+    <section id="letter-screen" class="screen">
+        <div class="letter-container glass">
+            
+            <!-- Foto circular SIN el fondo oscuro -->
+            <div class="profile-wrapper">
+                <div class="circle-crop">
+                    <img src="imagenes/perfil.jpg.jpg" alt="Mi persona favorita">
+                </div>
+                <span class="sparkle-badge">✨</span>
+            </div>
+
+            <h1 class="christmas-title">Feliz navidad mi princesita ❤️</h1>
+            
+            <div class="letter-body">
+                <p>
+                    Eres mi mejor regalo este año y deseo que esta Navidad esté llena de paz, amor y muchos sueños cumplidos a mi lado. ¡Te quiero muchísimo! ❤️🎄
+                </p>
+                <p>
+                    Espero te guste mucho esta carta, la verdad me parece algo inesperado todo esto que estamos viviendo pero realmente eres el mejor regalo de Navidad. Esta química que tenemos, esta conexión a pesar de todo lo que sucedió, seguimos sintiendo lo mismo y me siento feliz de haber regresado a conversar y tenerte conmigo. Espero esto realmente funcione bien bonito y maduramente, y comenzar mi año contigo y nadie más. ¡Te quieroo y feliz Navidad, que la pases bien bonito y que te diviertas con tu familia completa!
+                </p>
+                <p>
+                    Y con esto quiero demostrarte lo buen ingeniero que soy jsjs, para demostrarte que tienes un buen ingeniero. Así mismo, quiero que sepas que no quiero que se apague tu brillo: sigue así como eres porque eso te hace única y eres tann preciosa, mi niña. ¡Feliz navidadd! ❤️🎄
+                </p>
+                <p class="signature">Con todo mi amor,<br>Luis</p>
+            </div>
+
+            <!-- Galería con zoom al hacer clic -->
+            <h2 class="gallery-title">eres tan hermosa mi amor</h2>
+            <div class="photo-gallery">
+                <div class="polaroid">
+                    <img src="imagenes/foto1.jpg.jpg" alt="Recuerdo 1">
+                    <span>Siempre tú ❤️</span>
+                </div>
+                <div class="polaroid">
+                    <img src="imagenes/foto2.jpg.jpg" alt="Recuerdo 2">
+                    <span>Mi persona favorita 💚</span>
+                </div>
+                <div class="polaroid">
+                    <img src="imagenes/foto3.jpg.jpg" alt="Recuerdo 3">
+                    <span>Brillas hermoso ✨</span>
+                </div>
+            </div>
+
+            <!-- Reproductor: Morat - Eclipse Solar -->
+            <div class="music-player">
+                <div class="music-info">
+                    <span class="music-icon">🎵</span>
+                    <div>
+                        <h3>Morat - Eclipse Solar</h3>
+                        <p>Especial de Navidad</p>
+                    </div>
+                </div>
+
+                <audio id="audio-player" src="MUSICA MP3/Morat - Eclipse Solar (Lyric Video).mp3" preload="metadata"></audio>
+
+                <div class="progress-container" id="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="time-display">
+                    <span id="current-time">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+
+                <div class="controls">
+                    <button id="btn-back" class="ctrl-btn" title="Retroceder 10 segundos">⏪ 10s</button>
+                    <button id="btn-play" class="ctrl-btn play-btn" title="Reproducir / Pausar">▶</button>
+                    <button id="btn-forward" class="ctrl-btn" title="Avanzar 10 segundos">10s ⏩</button>
+                </div>
+            </div>
+
+            <div class="footer-actions">
+                <button id="btn-burst" class="btn-magic">Lluvia de amor ✨❤️</button>
+                <button id="btn-logout" class="btn-secondary">Volver al inicio</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // =========================================
+        // 1. PARTÍCULAS: CORAZONES ROJOS, VERDES Y BRILLOS
+        // =========================================
+        const particulasBg = document.getElementById('particulas-bg');
+        const simbolos = ['❤️', '💚', '✨', '⭐', '🎄', '💖'];
+
+        function lanzarParticula(duracionMin = 6, duracionMax = 12) {
+            const el = document.createElement('span');
+            el.classList.add('particula');
+            el.innerText = simbolos[Math.floor(Math.random() * simbolos.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 18 + 14) + 'px';
+            el.style.animationDuration = (Math.random() * (duracionMax - duracionMin) + duracionMin) + 's';
+            
+            particulasBg.appendChild(el);
+            setTimeout(() => el.remove(), duracionMax * 1000);
+        }
+
+        setInterval(() => lanzarParticula(6, 12), 350);
+
+        document.getElementById('btn-burst').addEventListener('click', () => {
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => lanzarParticula(3, 6), i * 50);
+            }
+        });
+
+        // =========================================
+        // 2. LÓGICA DEL LOGIN (ESTRICTAMENTE "Vivi") + AUTOPLAY
+        // =========================================
+        const CLAVE_SECRETA = 'vivi';
+
+        const loginScreen = document.getElementById('login-screen');
+        const letterScreen = document.getElementById('letter-screen');
+        const loginForm = document.getElementById('login-form');
+        const errorMsg = document.getElementById('error-msg');
+
+        const audio = document.getElementById('audio-player');
+        const btnPlay = document.getElementById('btn-play');
+        const btnBack = document.getElementById('btn-back');
+        const btnForward = document.getElementById('btn-forward');
+        const progressBar = document.getElementById('progress-bar');
+        const progressContainer = document.getElementById('progress-container');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationEl = document.getElementById('duration');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pass = document.getElementById('password').value.trim().toLowerCase();
+
+            if (pass === CLAVE_SECRETA) {
+                errorMsg.innerText = '';
+                loginScreen.classList.remove('active');
+                letterScreen.classList.add('active');
+
+                // Autoplay al abrir su regalo
+                audio.play().then(() => {
+                    btnPlay.innerText = '⏸';
+                }).catch(() => {
+                    btnPlay.innerText = '▶';
+                });
+            } else {
+                errorMsg.innerText = '¡Ups! Solo Vivi puede abrir esta carta ❤️';
+            }
+        });
+
+        document.getElementById('btn-logout').addEventListener('click', () => {
+            audio.pause();
+            btnPlay.innerText = '▶';
+            letterScreen.classList.remove('active');
+            loginScreen.classList.add('active');
+        });
+
+        // =========================================
+        // 3. REPRODUCTOR: Morat - Eclipse Solar
+        // =========================================
+        btnPlay.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                btnPlay.innerText = '⏸';
+            } else {
+                audio.pause();
+                btnPlay.innerText = '▶';
+            }
+        });
+
+        btnBack.addEventListener('click', () => {
+            audio.currentTime = Math.max(0, audio.currentTime - 10);
+        });
+
+        btnForward.addEventListener('click', () => {
+            audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10);
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = `${percent}%`;
+                currentTimeEl.innerText = formatearTiempo(audio.currentTime);
+                durationEl.innerText = formatearTiempo(audio.duration);
+            }
+        });
+
+        audio.addEventListener('ended', () => {
+            btnPlay.innerText = '▶';
+        });
+
+        progressContainer.addEventListener('click', (e) => {
+            if (!audio.duration) return;
+            const width = progressContainer.clientWidth;
+            const clickX = e.offsetX;
+            audio.currentTime = (clickX / width) * audio.duration;
+        });
+
+        function formatearTiempo(segundos) {
+            const min = Math.floor(segundos / 60);
+            const seg = Math.floor(segundos % 60);
+            return `${min}:${seg < 10 ? '0' : ''}${seg}`;
+        }
+
+        // =========================================
+        // 4. ZOOM EN LAS FOTOS (LIGHTBOX)
+        // =========================================
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        document.querySelectorAll('.polaroid img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+            });
+        });
+
+        lightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+    </script>
+</body>
+</html>
